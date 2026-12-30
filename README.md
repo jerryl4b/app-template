@@ -2,7 +2,7 @@
 
 Modelo inicial para novos aplicativos web progressivos (PWA), hospedados no GitHub Pages.
 
-## Começando
+## Começando 
 
 1. Crie um repositório a partir deste template usando **Use this template**.
 2. Altere o nome e a descrição em `index.html` e `manifest.json`.
