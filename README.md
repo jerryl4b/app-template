@@ -8,7 +8,7 @@ Modelo inicial para novos aplicativos web progressivos (PWA), hospedados no GitH
 2. Altere o nome e a descrição em `index.html` e `manifest.json`.
 3. Personalize o conteúdo de `index.html`.
 4. Implemente a funcionalidade do aplicativo em `app.js`.
-5. Substitua `icon.svg` pelo ícone do projeto e ajuste `iconBackground` em `scripts/prepare-build.cjs`.
+5. Substitua `icon.svg` pelo ícone do projeto.
 6. Se desejar, altere o campo `name` de `package.json` para um identificador npm exclusivo, em letras minúsculas, e execute `npm install` para atualizar o `package-lock.json`.
 7. Em **Settings → Pages**, selecione **GitHub Actions** como fonte de publicação.
 
@@ -39,7 +39,7 @@ O Workbox aplica `StaleWhileRevalidate` ao MVP.css: usa a cópia em cache imedia
 
 ## Ícones
 
-O build gera, a partir de `icon.svg`, os PNGs de 192 e 512 px, o ícone *maskable* e o `apple-touch-icon` usado no iOS. Use um SVG quadrado e mantenha o desenho principal dentro de um círculo central com 80% da largura, para que não seja cortado no Android.
+O build gera, a partir de `icon.svg`, os PNGs de 192 e 512 px (este também usado como *maskable*) e o `apple-touch-icon` usado no iOS. Use um SVG quadrado, com o fundo totalmente preenchido e sem cantos arredondados (o celular os arredonda), e mantenha o desenho principal dentro de um círculo central com 80% da largura, para que não seja cortado no Android.
 
 ## Build local
 
