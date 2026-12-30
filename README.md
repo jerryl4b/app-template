@@ -8,8 +8,8 @@ Modelo inicial para novos aplicativos web progressivos (PWA), hospedados no GitH
 2. Altere o nome e a descrição em `index.html` e `manifest.json`.
 3. Personalize o conteúdo de `index.html`.
 4. Implemente a funcionalidade do aplicativo em `app.js`.
-5. Substitua `icon.svg` pelo ícone do projeto.
-6. Se desejar, altere o campo `name` de `package.json` para um identificador npm exclusivo, em letras minúsculas.
+5. Substitua `icon.svg` pelo ícone do projeto e ajuste `iconBackground` em `scripts/prepare-build.cjs`.
+6. Se desejar, altere o campo `name` de `package.json` para um identificador npm exclusivo, em letras minúsculas, e execute `npm install` para atualizar o `package-lock.json`.
 7. Em **Settings → Pages**, selecione **GitHub Actions** como fonte de publicação.
 
 O workflow publica automaticamente cada atualização enviada à branch `main`.
@@ -19,10 +19,10 @@ O workflow publica automaticamente cada atualização enviada à branch `main`.
 - `index.html`: estrutura semântica da aplicação.
 - `app.js`: ponto de entrada do JavaScript e registro do service worker.
 - `manifest.json`: metadados usados na instalação como PWA.
-- `icon.svg`: ícone inicial do aplicativo.
+- `icon.svg`: ícone do aplicativo; os PNGs para instalação são gerados a partir dele no build.
 - `package.json`: dependências e comando de build.
 - `workbox-config.cjs`: estratégias e regras de cache do Workbox.
-- `scripts/prepare-build.cjs`: prepara os arquivos estáticos em `dist/`.
+- `scripts/prepare-build.cjs`: prepara os arquivos estáticos e os ícones em `dist/`.
 - `.github/workflows/deploy.yml`: build e publicação no GitHub Pages.
 
 O diretório `dist/` e o arquivo `sw.js` são gerados durante o build; não precisam ser mantidos no repositório.
@@ -35,18 +35,22 @@ O template carrega o MVP.css diretamente do GitHub Pages:
 
 O atributo `color-mode="user"` permite que o tema claro/escuro acompanhe a preferência do sistema. Não é necessário criar um arquivo CSS local para começar.
 
-O Workbox aplica `StaleWhileRevalidate` ao MVP.css: usa a cópia em cache imediatamente e verifica atualizações em segundo plano. A cópia offline só estará disponível depois que o CSS tiver sido carregado ao menos uma vez com conexão.
+O Workbox aplica `StaleWhileRevalidate` ao MVP.css: usa a cópia em cache imediatamente e verifica atualizações em segundo plano. Na primeira visita com conexão, o `app.js` busca o CSS novamente para que ele já fique disponível offline.
+
+## Ícones
+
+O build gera, a partir de `icon.svg`, os PNGs de 192 e 512 px, o ícone *maskable* e o `apple-touch-icon` usado no iOS. Use um SVG quadrado e mantenha o desenho principal dentro de um círculo central com 80% da largura, para que não seja cortado no Android.
 
 ## Build local
 
 Requer Node.js 22 ou superior.
 
 ```sh
-npm install
+npm ci
 npm run build
 ```
 
-O comando gera a pasta `dist/`, pronta para publicação. O `npm install` cria o `package-lock.json`; mantenha esse arquivo versionado para fixar também as versões das dependências transitivas.
+O comando gera a pasta `dist/`, pronta para publicação. O `package-lock.json` é versionado para fixar também as dependências transitivas. Use `npm install` apenas ao alterar dependências.
 
 ## Cache e funcionamento offline
 

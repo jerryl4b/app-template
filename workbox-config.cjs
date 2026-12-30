@@ -33,8 +33,7 @@ module.exports = {
           statuses: [0, 200]
         },
         expiration: {
-          maxEntries: 1,
-          maxAgeSeconds: 30 * 24 * 60 * 60
+          maxEntries: 1
         }
       }
     }
