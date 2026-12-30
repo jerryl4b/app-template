@@ -9,15 +9,23 @@ Modelo inicial para novos aplicativos web progressivos (PWA), hospedados no GitH
 3. Personalize o conteúdo de `index.html`.
 4. Implemente a funcionalidade do aplicativo em `app.js`.
 5. Substitua `icon.svg` pelo ícone do projeto.
-6. Habilite o GitHub Pages nas configurações do novo repositório.
+6. Se desejar, altere o campo `name` de `package.json` para um identificador npm exclusivo, em letras minúsculas.
+7. Em **Settings → Pages**, selecione **GitHub Actions** como fonte de publicação.
+
+O workflow publica automaticamente cada atualização enviada à branch `main`.
 
 ## Estrutura
 
 - `index.html`: estrutura semântica da aplicação.
 - `app.js`: ponto de entrada do JavaScript e registro do service worker.
 - `manifest.json`: metadados usados na instalação como PWA.
-- `sw.js`: cache básico do app shell e fallback offline.
 - `icon.svg`: ícone inicial do aplicativo.
+- `package.json`: dependências e comando de build.
+- `workbox-config.cjs`: estratégias e regras de cache do Workbox.
+- `scripts/prepare-build.cjs`: prepara os arquivos estáticos em `dist/`.
+- `.github/workflows/deploy.yml`: build e publicação no GitHub Pages.
+
+O diretório `dist/` e o arquivo `sw.js` são gerados durante o build; não precisam ser mantidos no repositório.
 
 ## Estilos
 
@@ -27,15 +35,33 @@ O template carrega o MVP.css diretamente do GitHub Pages:
 
 O atributo `color-mode="user"` permite que o tema claro/escuro acompanhe a preferência do sistema. Não é necessário criar um arquivo CSS local para começar.
 
-## Funcionamento offline
+O Workbox aplica `StaleWhileRevalidate` ao MVP.css: usa a cópia em cache imediatamente e verifica atualizações em segundo plano. A cópia offline só estará disponível depois que o CSS tiver sido carregado ao menos uma vez com conexão.
 
-Depois do primeiro acesso com conexão, o service worker armazena a estrutura básica do aplicativo (HTML, JavaScript, manifesto e ícone). Quando há conexão, as páginas são buscadas na rede e atualizadas no cache; sem conexão, o app shell armazenado é usado como alternativa.
+## Build local
 
-A folha de estilos é servida pelo projeto separado `mvp`, fora do escopo do service worker deste aplicativo. O navegador pode mantê-la no cache HTTP, mas o service worker do app não consegue garantir sua disponibilidade offline.
+Requer Node.js 22 ou superior.
 
-## Atualizações
+```sh
+npm install
+npm run build
+```
 
-O navegador verifica atualizações do service worker ao abrir o aplicativo. O cache do app shell é atualizado conforme os recursos são solicitados, sem precisar alterar manualmente um número de versão a cada edição.
+O comando gera a pasta `dist/`, pronta para publicação. O `npm install` cria o `package-lock.json`; mantenha esse arquivo versionado para fixar também as versões das dependências transitivas.
+
+## Cache e funcionamento offline
+
+O Workbox gera o Service Worker durante o build:
+
+- **Precache:** armazena os arquivos estáticos do aplicativo durante a instalação/atualização.
+- **Navegação:** usa `index.html` como fallback offline para rotas do aplicativo.
+- **MVP.css:** usa `StaleWhileRevalidate` para atualizar o CSS externo sem bloquear a exibição da cópia armazenada.
+- **Limpeza:** remove caches de precache obsoletos gerenciados pelo Workbox.
+
+O identificador de cache é derivado de `GITHUB_REPOSITORY` durante a publicação, isolando os aplicativos mesmo quando compartilham o domínio `jerryl4b.github.io`. Em builds locais, usa o nome do pacote.
+
+## Personalização do cache
+
+Edite `workbox-config.cjs` para incluir recursos externos ou alterar estratégias. O Workbox oferece, entre outras, `CacheFirst`, `NetworkFirst` e `StaleWhileRevalidate`.
 
 ## Licença
 
