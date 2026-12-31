@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const sharp = require("sharp");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
@@ -33,3 +34,27 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 }
 
 fs.writeFileSync(path.join(output, ".nojekyll"), "");
+
+async function generateIcons() {
+  const source = path.join(root, "icon.svg");
+  const { width } = await sharp(source).metadata();
+
+  const icons = [
+    { name: "icon-192.png", size: 192 },
+    { name: "icon-512.png", size: 512 },
+    { name: "apple-touch-icon.png", size: 180 }
+  ];
+
+  for (const { name, size } of icons) {
+    // A densidade evita que um SVG pequeno fique borrado ao ser ampliado.
+    await sharp(source, { density: (72 * size) / width })
+      .resize(size, size)
+      .png()
+      .toFile(path.join(output, name));
+  }
+}
+
+generateIcons().catch((error) => {
+  console.error("Não foi possível gerar os ícones:", error);
+  process.exit(1);
+});
