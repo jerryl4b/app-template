@@ -9,8 +9,7 @@ Modelo inicial para novos aplicativos web progressivos (PWA), hospedados no GitH
 3. Personalize o conteúdo de `index.html`.
 4. Implemente a funcionalidade do aplicativo em `app.js`.
 5. Substitua `icon.svg` pelo ícone do projeto.
-6. Se desejar, altere o campo `name` de `package.json` para um identificador npm exclusivo, em letras minúsculas, e execute `npm install` para atualizar o `package-lock.json`.
-7. Em **Settings → Pages**, selecione **GitHub Actions** como fonte de publicação.
+6. Em **Settings → Pages**, selecione **GitHub Actions** como fonte de publicação.
 
 O workflow publica automaticamente cada atualização enviada à branch `main`.
 
@@ -61,7 +60,7 @@ O Workbox gera o Service Worker durante o build:
 - **MVP.css:** usa `StaleWhileRevalidate` para atualizar o CSS externo sem bloquear a exibição da cópia armazenada.
 - **Limpeza:** remove caches de precache obsoletos gerenciados pelo Workbox.
 
-O identificador de cache é derivado de `GITHUB_REPOSITORY` durante a publicação, isolando os aplicativos mesmo quando compartilham o domínio `jerryl4b.github.io`. Em builds locais, usa o nome do pacote.
+O identificador de cache é derivado de `GITHUB_REPOSITORY` durante a publicação, isolando os aplicativos mesmo quando compartilham o domínio `jerryl4b.github.io`. Em builds locais, usa o nome da pasta do projeto.
 
 ## Personalização do cache
 

@@ -1,9 +1,10 @@
-const packageName = require("./package.json").name;
+const path = require("node:path");
+
 const repositoryName = process.env.GITHUB_REPOSITORY
   ?.toLowerCase()
   .replace(/[^a-z0-9-]/g, "-");
 
-const appId = repositoryName || packageName;
+const appId = repositoryName || path.basename(__dirname);
 
 module.exports = {
   cacheId: appId,
