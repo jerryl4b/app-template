@@ -23,6 +23,7 @@ O workflow publica automaticamente cada atualização enviada à branch `main`.
 - `workbox-config.cjs`: estratégias e regras de cache do Workbox.
 - `scripts/prepare-build.cjs`: prepara os arquivos estáticos e os ícones em `dist/`.
 - `.github/workflows/deploy.yml`: build e publicação no GitHub Pages.
+- `.github/workflows/validate.yml`: instalação e build em pull requests, sem publicar.
 
 O diretório `dist/` e o arquivo `sw.js` são gerados durante o build; não precisam ser mantidos no repositório.
 
